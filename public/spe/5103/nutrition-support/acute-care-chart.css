@@ -288,3 +288,33 @@
 .pump-device .pump-screen strong { font-size: 1.05rem; }
 .pump-device .pump-keys button { min-height: 28px; font-size: .67rem; }
 #formula-check[hidden] { display: none; }
+
+#emr-workspace .emr-nursing-history thead th {
+  min-width: 12rem;
+  white-space: nowrap;
+}
+#emr-workspace .emr-nursing-history tr > th:first-child {
+  position: sticky;
+  left: 0;
+  min-width: 13rem;
+  background: #f1f5f8;
+}
+#emr-workspace .emr-nursing-history .nursing-group > * {
+  background: #dce7ef;
+  font-weight: 700;
+}
+#emr-workspace .nursing-group button {
+  padding: 0;
+  min-height: 32px;
+  background: transparent;
+  border: 0;
+  color: #1d4d71;
+  text-align: left;
+}
+#emr-workspace .nursing-group button::before {
+  content: '▸';
+  margin-right: .5rem;
+}
+#emr-workspace .nursing-group button[aria-expanded="true"]::before {
+  content: '▾';
+}

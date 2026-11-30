@@ -95,30 +95,54 @@ const laterIo = [
   ['11/18/2028 06:00 – 11/19/2028 06:00 CT', 1800, 0, 1100, 620]
 ];
 const bedside = [
-  ['11/14/2028 · 14:30 CT', 'Feeding access', 'Postpyloric tube secured; position documented in radiology report. Feed not started.'],
-  ['11/15/2028 · 06:30 CT', 'GI assessment', 'Abdomen soft and mildly distended; flatus reported. No stool or emesis overnight.'],
-  ['11/15/2028 · 06:30 CT', 'Pain / mobility', 'Incisional pain 3/10 at rest, 6/10 with movement. One-person assist to sit.'],
-  ['11/15/2028 · 06:30 CT', 'Wound / IV site', 'Midline dressing dry and intact. Peripheral IV without redness or swelling.'],
-  ['11/15/2028 · 08:30 CT', 'Enteral intake', 'Feed started; head of bed elevated. NPO by mouth. See bedside pump for delivery history.'],
-  ['11/15/2028 · 11:00 CT', 'GI / enteral intake', 'No emesis recorded since feed start. Enteral volume for the current window recorded above.']
+  ['11/14/2028 · 14:30 CT', 'Lines / Tubes / Drains', 'Postpyloric tube secured; tip position documented by radiology.'],
+  ['11/15/2028 · 06:30 CT', 'Neurologic', 'Alert; answers questions appropriately.'],
+  ['11/15/2028 · 06:30 CT', 'Cardiovascular', 'BP 108/66 mmHg; HR 102 bpm at 06:00.'],
+  ['11/15/2028 · 06:30 CT', 'Respiratory', 'Unlabored at rest on 2 L/min nasal cannula.'],
+  ['11/15/2028 · 06:30 CT', 'GI / Nutrition', 'Abdomen soft and mildly distended. Flatus reported. No stool or emesis overnight.'],
+  ['11/15/2028 · 06:30 CT', 'GU', 'Urine output measured; see Intake & Output.'],
+  ['11/15/2028 · 06:30 CT', 'Skin / Integumentary', 'Midline dressing dry and intact.'],
+  ['11/15/2028 · 06:30 CT', 'Mobility / Safety', 'One-person assistance to sit at edge of bed.'],
+  ['11/15/2028 · 06:30 CT', 'Pain', 'Incisional pain 3/10 at rest, 6/10 with movement.'],
+  ['11/15/2028 · 06:30 CT', 'Lines / Tubes / Drains', 'Feeding tube secured. Peripheral IV without redness or swelling.'],
+  ['11/15/2028 · 08:30 CT', 'GI / Nutrition', 'Feed started with head of bed elevated. NPO by mouth. See bedside pump for delivery history.'],
+  ['11/15/2028 · 11:00 CT', 'GI / Nutrition', 'No emesis recorded since feed start.']
 ];
 const laterBedside = [
-  ['11/16/2028 · 06:00 CT', 'GI / enteral intake', 'No emesis overnight. Continuous postpyloric feed recorded at the ordered starter rate.'],
-  ['11/18/2028 · 05:00 CT', 'GI assessment', 'New emesis and increased abdominal distention. Feed paused and surgical team notified.'],
-  ['11/18/2028 · 06:00 CT', 'GI decompression', 'Separate NG tube to suction per order. Enteral feed held.'],
-  ['11/18/2028 · 16:20 CT', 'Vascular access', 'Right basilic PICC placed and cleared for use per procedure note.'],
-  ['11/19/2028 · 06:15 CT', 'GI / access reassessment', 'Abdomen remains distended. NG output bilious. Right arm PICC dressing clean, dry, and intact.']
+  ['11/16/2028 · 06:00 CT', 'GI / Nutrition', 'No emesis overnight. Postpyloric feed at ordered starter rate.'],
+  ['11/18/2028 · 05:00 CT', 'GI / Nutrition', 'Emesis and increased distention. Feed paused; surgical team notified.'],
+  ['11/18/2028 · 06:00 CT', 'Lines / Tubes / Drains', 'Separate NG tube to suction per order.'],
+  ['11/18/2028 · 16:20 CT', 'Lines / Tubes / Drains', 'Right basilic PICC placed and cleared for use per procedure note.'],
+  ['11/19/2028 · 06:15 CT', 'GI / Nutrition', 'Persistent distention. Bilious NG output. Enteral feed remains held.'],
+  ['11/19/2028 · 06:15 CT', 'Skin / Integumentary', 'PICC dressing clean, dry, and intact.']
+];
+const systems = [
+  'Neurologic', 'Cardiovascular', 'Respiratory', 'GI / Nutrition', 'GU',
+  'Skin / Integumentary', 'Mobility / Safety', 'Pain', 'Lines / Tubes / Drains'
 ];
 const volume = new Intl.NumberFormat('en-US');
 function flowsheets(pn) {
-  return [
-    ['Intake and output by observation window', ['Observation window', 'IV (mL)', 'Enteral formula (mL)', 'Urine (mL)', 'GI output (mL)', 'Recorded net (mL)'],
-      (pn ? [...io, ...laterIo] : io).map(([time, iv, feed, urine, gi]) => [
-        time, ...[iv, feed, urine, gi].map(value => volume.format(value)), volume.format(iv + feed - urine - gi)
-      ])],
-    ['Nursing assessment and interventions', ['Recorded at', 'Assessment or intervention', 'Documentation'],
-      pn ? [...bedside, ...laterBedside] : bedside]
-  ];
+  const observations = pn ? [...bedside, ...laterBedside] : bedside;
+  const windows = pn ? [...io, ...laterIo] : io;
+  const periods = windows.map(([window, iv, feed, urine, gi]) => {
+    const endTime = window.split('–').at(-1).trim();
+    const timestamp = endTime.includes('/') ? endTime.replace(' ', ' · ') : window.split(' ')[0] + ' · ' + endTime;
+    return [timestamp, [window, ...[iv, feed, urine, gi, iv + feed - urine - gi].map(value => volume.format(value))]];
+  });
+  const timestamps = [...new Set([...observations, ...periods].map(([timestamp]) => timestamp))]
+    .sort((a, b) => a.localeCompare(b));
+  const groups = systems.map(system => {
+    const findings = new Map(observations.filter(([, name]) => name === system).map(([time, , value]) => [time, value]));
+    return { title: system, count: findings.size, rows: [['Assessment findings', ...timestamps.map(time => findings.get(time) ?? '—')]] };
+  });
+  const values = new Map(periods);
+  groups.push({
+    title: 'Intake & Output',
+    count: periods.length,
+    rows: ['Observation window', 'IV (mL)', 'Enteral formula (mL)', 'Urine (mL)', 'GI output (mL)', 'Recorded net (mL)']
+      .map((label, index) => [label, ...timestamps.map(time => values.get(time)?.[index] ?? '—')])
+  });
+  return { timestamps, groups };
 }
 export function inpatientTables(stage) {
   const pn = stage === 'pn';
