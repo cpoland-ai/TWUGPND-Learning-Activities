@@ -12,14 +12,12 @@ const weightHistory = 'Date | Weight | Source\nAdmission | 66 kg | Standing scal
 const encounters = {
   en: {
     title: 'EN consult · 11/15/2028 · 11:00 CT',
-    consult: 'Verify the running feed and recommend ongoing enteral nutrition.',
     chart: {
       'Weight History': weightHistory
     }
   },
   pn: {
     title: 'PN consult · 11/19/2028 · 09:00 CT',
-    consult: 'Develop the initial parenteral nutrition recommendation.',
     chart: {
       'Weight History': weightHistory
     }
@@ -157,7 +155,7 @@ form.addEventListener('submit', async event => {
 const chart = element('emr-workspace');
 renderEMRView(chart, {
   caseData: {
-    patient: { ...patient, encounter: encounter.title, consult: encounter.consult },
+    patient: { ...patient, encounter: encounter.title },
     chart: { Dashboard: "", Results: "", Flowsheets: "", Orders: "", MAR: "", Notes: inpatientNotes(stage), ...encounter.chart, Screening: "" },
     tables: inpatientTables(stage)
   },
