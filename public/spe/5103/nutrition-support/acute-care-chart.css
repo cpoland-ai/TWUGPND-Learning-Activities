@@ -1,6 +1,6 @@
 /* Match the Acute Care chart shell while retaining the case renderer. */
 #emr-workspace {
-  --chart-maroon: #850928;
+  --chart-maroon: var(--twu-maroon);
   --chart-ink: #18212b;
   --chart-line: #d7dde3;
   --chart-canvas: #eef1f4;

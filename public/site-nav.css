@@ -1,3 +1,8 @@
+:root {
+  --twu-maroon: #850928;
+  --gpnd-page-background: #faf6ee;
+}
+
 .gpnd-header {
   box-sizing: border-box;
   display: flex;
@@ -7,8 +12,8 @@
   gap: .75rem 1.5rem;
   padding: .75rem max(1rem, calc((100% - 76rem) / 2));
   background: white;
-  color: #850928;
-  border-bottom: 4px solid #850928;
+  color: var(--twu-maroon);
+  border-bottom: 4px solid var(--twu-maroon);
   font: 700 .9rem/1.35 system-ui, sans-serif;
 }
 .gpnd-nav { display: flex; flex-wrap: wrap; gap: .45rem; }
@@ -17,16 +22,16 @@
   align-items: center;
   min-height: 40px;
   padding: .4rem .85rem;
-  border: 1px solid #850928;
+  border: 1px solid var(--twu-maroon);
   border-radius: 999px;
   background: white;
-  color: #850928;
+  color: var(--twu-maroon);
   font: inherit;
   text-decoration: none;
   cursor: pointer;
 }
 .gpnd-nav > [aria-current="page"], .gpnd-nav > :is(a, button):hover {
-  background: #850928;
+  background: var(--twu-maroon);
   color: white;
 }
 .gpnd-nav > :focus-visible, .encounter-room button:focus-visible {
@@ -38,7 +43,7 @@
   z-index: 10;
   inset: .5rem auto auto .5rem;
   padding: .5rem;
-  color: #850928;
+  color: var(--twu-maroon);
   background: white;
 }
 .gpnd-skip:not(:focus) { clip-path: inset(50%); }
@@ -52,7 +57,7 @@
   padding: .45rem .7rem;
   border: 2px solid white;
   border-radius: .5rem;
-  background: #850928;
+  background: var(--twu-maroon);
   color: white;
   font-weight: 700;
 }

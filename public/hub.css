@@ -1,6 +1,6 @@
-:root { color-scheme: light; --maroon: #850928; --ink: #202b35; --line: #d8dfe2; }
+:root { color-scheme: light; --maroon: var(--twu-maroon); --ink: #202b35; --line: #d8dfe2; }
 * { box-sizing: border-box; }
-body { margin: 0; font: 1rem/1.55 system-ui, sans-serif; color: var(--ink); background: #eef3f3; }
+body { margin: 0; font: 1rem/1.55 system-ui, sans-serif; color: var(--ink); background: var(--gpnd-page-background); }
 [hidden] { display: none; }
 .brand { background: #fff; padding: .85rem max(1rem, calc((100vw - 76rem)/2)); color: var(--maroon); font-weight: 750; }
 .brand a { color: inherit; }
