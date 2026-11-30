@@ -23,13 +23,13 @@ const labs = [
 ];
 const notes = [
   ['11/15/2028 · 08:30 CT — Bedside RN', `Started ${bedsideFeed.formula} at ${bedsideFeed.rate} through the postpyloric tube. See the bedside pump for current settings.`],
-  ['11/15/2028 · 08:00 CT — Surgery progress note', 'Interval events: Passed flatus overnight. Postpyloric tube position confirmed on the prior radiograph.\nSubjective: Incisional pain increases with movement. Reports fatigue.\nObjective: Awake. Abdomen soft with incisional tenderness. On 2 L/min nasal cannula.\nAssessment: Recovering after ileal resection for adhesive obstruction.\nPlan: NPO by mouth. Postpyloric access cleared. Starter EN ordered and RD consulted to evaluate the regimen.'],
+  ['11/15/2028 · 08:00 CT — Surgery progress note', 'Interval events: Passed flatus overnight. Postpyloric tube position confirmed on the prior radiograph.\nSubjective: Incisional pain increases with movement. Reports fatigue.\nObjective: Awake. Hemodynamically stable. Abdomen soft and less distended, with incisional tenderness. On 2 L/min nasal cannula.\nAssessment: Recovering after ileal resection for adhesive obstruction.\nPlan: NPO by mouth. Postpyloric access cleared. Low-rate enteral trial ordered and RD consulted to evaluate the regimen.'],
   ['11/15/2028 · 06:30 CT — Bedside RN', 'Mobility: Needs assistance to sit up.\nAssessment: Midline dressing intact. Feeding tube secured. No formula administered as of this assessment.\nLines and fluids: Peripheral IV infusing lactated Ringer’s. See flowsheet for intake and output.'],
   ['11/14/2028 · 14:20 CT — Radiology', 'Exam: Abdominal radiograph for feeding tube position.\nFindings: Feeding tube tip projects beyond the ligament of Treitz.\nImpression: Postpyloric feeding tube position.'],
   ['11/14/2028 · 10:00 CT — Physical therapy', 'Mobility: Sat at edge of bed with assistance.\nResponse: Limited by incisional pain and fatigue.\nDisposition: Returned to bed with the bedside nurse present.'],
   ['11/14/2028 · 07:30 CT — Surgery progress note', 'Interval events: First postoperative day following ileal resection.\nObjective: Abdominal distention improving. No oral intake documented.\nPlan: Continue IV hydration and reassess feeding access and bowel function.'],
   ['11/13/2028 · 18:10 CT — Anesthesia recovery note', 'Airway: Extubated in the operating room.\nRecovery: Supplemental oxygen in PACU. Postoperative pain and nausea monitored.\nDisposition: Transferred to surgical unit after PACU observation.'],
-  ['11/13/2028 · 15:40 CT — Operative report', 'Indication: Persistent adhesive obstruction and concern for threatened bowel.\nProcedure: ' + procedure + '.\nOperative findings: Nonviable ileal segment at the obstruction.\nOperative course: Nonviable bowel resected and bowel continuity restored.'],
+  ['11/13/2028 · 15:40 CT — Operative report', 'Indication: Persistent adhesive obstruction and concern for threatened bowel.\nProcedure: ' + procedure + '.\nOperative findings: Nonviable ileal segment at the obstruction.\nOperative course: Nonviable bowel resected, obstruction relieved, and bowel continuity restored. The remaining bowel appeared viable at the end of the operation.'],
   ['11/13/2028 · 10:15 CT — General Surgery consult', 'Reason for consult: Partial small-bowel obstruction.\nHistory: Persistent abdominal pain, vomiting, and poor intake.\nData reviewed: CT demonstrates a transition point and concern for compromised bowel.\nAssessment and plan: Persistent adhesive obstruction with concern for threatened bowel. Proceed with operative evaluation.'],
   ['11/13/2028 · 08:30 CT — Admitting RN · MST', 'Reports unintentional loss of about 3 kg in one month (1 point) and eating poorly because of decreased appetite (1 point). MST total 2, at risk. RD referral entered.'],
   ['11/13/2028 · 07:45 CT — Emergency medicine', 'Chief complaint: Abdominal pain and vomiting.\nHistory of present illness: Worsening abdominal pain, distention, vomiting, and poor intake.\nMedical decision-making: Peripheral IV placed and fluid resuscitation started. Admitted for surgical evaluation.']
@@ -62,7 +62,7 @@ export function inpatientTables(stage) {
       ['Active diagnoses', ['Diagnosis', 'ICD-10-CM'], pn ? [obstruction, ['Ileus, unspecified', 'K56.7']] : [obstruction]]
     ],
     Results: ['Laboratory results', ['Test', '11/13/2028 · 07:15 CT', '11/14/2028 · 06:00 CT', '11/15/2028 · 06:00 CT', ...(pn ? ['11/19/2028 · 06:00 CT'] : [])], pn ? labs.map((row, i) => [...row, ['136','3.5','1.7','2.6','0.9','142','—','—'][i]]).concat([['Triglycerides (mg/dL)','—','—','—','148']]) : labs],
-    Orders: ['Provider orders', ['Entered', 'Order', 'Status'], pn ? [...orders.map(([day, order, status]) => [day, order, order.includes('Lactated') || order.includes(bedsideFeed.formula) ? 'Superseded' : status]), ['11/19/2028 · 08:00 CT', 'Hold EN; RD consult for initial PN. Central access documented.', 'Active']] : orders],
+    Orders: ['Provider orders', ['Entered', 'Order', 'Status'], pn ? [...orders.map(([day, order, status]) => [day, order, order.includes('Lactated') || order.includes(bedsideFeed.formula) ? 'Superseded' : status]), ['11/18/2028 · 05:45 CT', 'Hold EN; maintain NPO by mouth. NG tube to decompression.', 'Active'], ['11/18/2028 · 06:00 CT', 'Dextrose 5% in 0.45% sodium chloride at 75 mL/hr IV', 'Active'], ['11/19/2028 · 08:00 CT', 'RD consult for initial PN recommendation', 'Active']] : orders],
     MAR: ['Medication administration record', ['Time', 'Medication', 'Route', 'Administration'], pn ? [...mar, ['11/19/2028 · 06:00 CT','Dextrose 5% in 0.45% sodium chloride','IV','Infusing at 75 mL/hr']] : mar],
     Flowsheets: ['Nursing intake and output', ['Observation window','IV (mL)','Enteral (mL)','Urine (mL)','GI output (mL)'], pn ? [...io, ['11/18/2028 · 06:00 CT – 11/19/2028 · 06:00 CT','1,800','0','1,100','620']] : io],
     Screening: ['Admission malnutrition screening', ['Time', 'Weight loss', 'Poor intake due to decreased appetite', 'MST total'], [['11/13/2028 · 08:30 CT', '3 kg unintentional · 1 point','Yes · 1 point','2 · At risk; RD referral']]]
@@ -75,10 +75,16 @@ export const pumpHistory = [
 ];
 
 export function inpatientNotes(stage) {
-  const entries = stage === 'pn' ? [['11/19/2028 · 08:00 CT — Surgical service', 'Postoperative ileus (ICD-10-CM K56.7, ileus unspecified in the simulation). GI route temporarily unavailable. EN held since 11/18/2028. Central access documented. Request PN recommendation and reassessment plan.'], ...notes] : notes;
+  const intervalNotes = [
+    ['11/19/2028 · 08:00 CT — Surgery progress note', 'Interval events: EN remains held. NG output documented in the flowsheet. Central venous access is available per the line note.\nSubjective: Reports ongoing bloating and nausea.\nObjective: Abdomen distended. No emesis overnight with decompression.\nAssessment: Postoperative ileus. Oral and enteral intake remain on hold.\nPlan: Request RD recommendations for initial PN and reassessment of readiness to resume EN.'],
+    ['11/19/2028 · 06:15 CT — Bedside RN', 'GI: NG decompression remains in use. No tube feeds delivered overnight.\nLines and fluids: Maintenance IV fluid infusing. See MAR and intake/output flowsheet.'],
+    ['11/18/2028 · 16:20 CT — Central line procedure note', 'Indication: Central venous access for anticipated nutrition support.\nProcedure: Right basilic PICC placed. Tip position verified and documented as cleared for use.'],
+    ['11/18/2028 · 05:45 CT — Surgery progress note', 'Interval events: Increased abdominal distention and emesis overnight after the initial EN trial.\nData reviewed: Abdominal imaging shows diffuse bowel dilation without a discrete transition point.\nAssessment: Findings favor postoperative ileus.\nPlan: Hold EN, maintain NPO by mouth, and decompress with a separate NG tube.']
+  ];
+  const entries = stage === 'pn' ? [...intervalNotes, ...notes] : notes;
   return entries.map(([title, body]) => {
     const [time, type] = title.split(' — ');
-    const author = /Surgery|Operative|Surgical/.test(type) ? 'Maya Patel, MD · General Surgery'
+    const author = /Surgery|Operative|Surgical|Central line/.test(type) ? 'Maya Patel, MD · General Surgery'
       : /RN/.test(type) ? 'Jordan Ellis, RN'
       : /Radiology/.test(type) ? 'Morgan Chen, MD · Radiology'
       : /therapy/.test(type) ? 'Riley Morgan, PT'

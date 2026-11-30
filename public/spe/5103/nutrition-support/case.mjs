@@ -1,3 +1,4 @@
+import { downloadNotePdf } from './shared/note-pdf.mjs';
 import { renderEMRView } from './shared/emr.mjs';
 import { admittingDiagnosis, bedsideFeed, inpatientNotes, inpatientTables, procedure, pumpHistory } from './inpatient-record.mjs';
 
@@ -33,8 +34,16 @@ function readNote(stage) {
     return null;
   }
 }
-const enNoteSaved = readNote('en');
-const stage = enNoteSaved && new URLSearchParams(location.search).get('encounter') === 'pn' ? 'pn' : 'en';
+const enExportKey = 'nfs5103-elena-en-pdf-exported';
+function hasEnExport(getStorage) {
+  try {
+    return getStorage().getItem(enExportKey) === 'true';
+  } catch {
+    return false;
+  }
+}
+const enExported = hasEnExport(() => localStorage) || hasEnExport(() => sessionStorage);
+const stage = enExported && new URLSearchParams(location.search).get('encounter') === 'pn' ? 'pn' : 'en';
 const encounter = encounters[stage];
 element('encounter-heading').textContent = encounter.title;
 const composer = element('note-composer');
@@ -65,43 +74,70 @@ element('save-note').textContent = `Export ${stage.toUpperCase()} note as PDF`;
 if (savedNote) {
   for (const field of fields) field.value = savedNote[field.name] ?? '';
 }
+const noteStatus = element('note-status');
+const exportButton = element('save-note');
 function showEncounterLink() {
-  encounterLink.href = stage === 'en' ? '?encounter=pn' : '?encounter=en';
-  encounterLink.textContent = stage === 'en' ? 'Open the next encounter' : 'Review EN encounter';
+  if (stage !== 'en') return;
+  encounterLink.href = '?encounter=pn';
+  encounterLink.textContent = 'Open updated chart';
   encounterLink.hidden = false;
 }
-if (enNoteSaved) showEncounterLink();
-form.addEventListener('submit', event => {
+if (enExported && stage === 'en') showEncounterLink();
+
+form.addEventListener('submit', async event => {
   event.preventDefault();
   const note = Object.fromEntries(fields.map(field => [field.name, field.value.trim()]));
   if (fields.some(field => field.required && !note[field.name])) {
-    element('note-status').textContent = 'Complete the required sections before exporting.';
+    noteStatus.textContent = 'Complete the required sections before exporting.';
     return;
   }
-  const report = element('note-printout');
-  const heading = document.createElement('h1');
-  heading.textContent = 'RD Nutrition Assessment / Progress Note';
-  const context = document.createElement('p');
-  context.textContent = `Simulation · ${patient.name} · ${encounter.title} · ${new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', dateStyle: 'short', timeStyle: 'short', hourCycle: 'h23' }).format(new Date()) + ' CT'}`;
-  const summary = document.createElement('p');
-  summary.textContent = `${admittingDiagnosis}. ${procedure}. Admission weight 66 kg; height 165 cm; MST 2.`;
-  report.replaceChildren(heading, context, summary);
-  for (const field of fields) {
-    if (!note[field.name]) continue;
-    const label = document.createElement('h2');
-    label.textContent = field.labels[0].textContent.trim();
-    const value = document.createElement('p');
-    value.textContent = note[field.name];
-    report.append(label, value);
-  }
-  window.print();
+
+  exportButton.disabled = true;
+  noteStatus.textContent = 'Generating your PDF…';
   try {
+    const exportedAt = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/Chicago', dateStyle: 'short', timeStyle: 'short', hourCycle: 'h23'
+    }).format(new Date());
+    const sections = fields.filter(field => note[field.name])
+      .map(field => [field.labels[0].textContent.trim(), note[field.name]]);
+    await downloadNotePdf(
+      `NFS5103-Elena-Reyes-${stage.toUpperCase()}-Note.pdf`,
+      'RD Nutrition Assessment / Progress Note',
+      [
+        `Simulation · ${patient.name} · ${encounter.title}`,
+        `Exported ${exportedAt} CT`,
+        `${admittingDiagnosis}. ${procedure}.`,
+        'Admission weight 66 kg · Height 165 cm · MST 2'
+      ],
+      sections
+    );
+  } catch (error) {
+    noteStatus.textContent = /cannot encode/i.test(error.message)
+      ? 'PDF export could not render a character in your note. Replace any unusual symbols and try again.'
+      : 'PDF export failed. Your entries are still here. Try again.';
+    return;
+  } finally {
+    exportButton.disabled = false;
+  }
+
+  try {
+    if (stage === 'en') localStorage.setItem(enExportKey, 'true');
     localStorage.setItem(`nfs5103-elena-${stage}`, JSON.stringify(note));
   } catch {
-    element('note-status').textContent = 'Use Save as PDF in the print dialog. This browser could not retain your progress.';
+    try {
+      if (stage === 'en') sessionStorage.setItem(enExportKey, 'true');
+    } catch {
+      noteStatus.textContent = 'PDF generated. This browser could not unlock the updated chart because browser storage is blocked.';
+      return;
+    }
+    noteStatus.textContent = 'PDF generated. Keep this tab open to continue. Your note could not be retained.';
+    showEncounterLink();
     return;
   }
-  element('note-status').textContent = 'Choose Save as PDF in the print dialog. Your note remains in this browser.';
+
+  noteStatus.textContent = stage === 'en'
+    ? 'EN note exported. A new update is available in Elena’s chart.'
+    : 'PN note exported. Submit your note PDF and PlayLab conversation export in Canvas.';
   showEncounterLink();
 });
 
@@ -200,3 +236,8 @@ openChart.addEventListener('click', () => {
   chartView.hidden = false;
   chart.querySelector('[role="tab"][aria-selected="true"]').focus();
 });
+
+if (stage === 'pn') {
+  element('encounter-workflow').hidden = false;
+  openChart.click();
+}

@@ -26,6 +26,10 @@
 </header>
 <section id="encounter" aria-labelledby="encounter-heading">
 <h2 id="encounter-heading"></h2>
+<div id="encounter-workflow" hidden>
+  <p>Review Elena’s updated chart, then open the PN PlayLab interview from your NFS 5103 assignment in Canvas. Return to Notes to document and export your PN recommendation.</p>
+  <div class="gpnd-nav"><a href="?encounter=en">Review EN encounter</a></div>
+</div>
 <div class="encounter-room" id="patient-room">
   <img id="room-photo" src="room.webp" width="836" height="471" alt="Elena Reyes in a hospital bed beside a computer and enteral feeding pump">
   <button id="open-chart" type="button" aria-controls="emr-workspace">Open patient chart</button>
@@ -113,7 +117,7 @@
 </section>
 <footer>Simulation only · All case details are fictional</footer>
 </main>
-<article id="note-printout" aria-label="Printable nutrition note"></article>
+<script defer src="shared/vendor/pdf-lib.min.js"></script>
 <script type="module" src="case.mjs"></script>
 </body>
 </html>
