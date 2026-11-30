@@ -43,7 +43,15 @@ function hasEnExport(getStorage) {
   }
 }
 const enExported = hasEnExport(() => localStorage) || hasEnExport(() => sessionStorage);
-const stage = enExported && new URLSearchParams(location.search).get('encounter') === 'pn' ? 'pn' : 'en';
+const params = new URLSearchParams(location.search);
+const facultyPreview = location.hostname === 'deploy-preview-1--twugpnd-learning-activities.netlify.app'
+  && params.get('view') === 'faculty';
+const stage = (facultyPreview || enExported) && params.get('encounter') === 'pn' ? 'pn' : 'en';
+if (facultyPreview) {
+  const controls = element('faculty-preview');
+  controls.hidden = false;
+  controls.querySelector(`[data-phase="${stage}"]`).setAttribute('aria-current', 'page');
+}
 const encounter = encounters[stage];
 element('encounter-heading').textContent = encounter.title;
 const composer = element('note-composer');
@@ -68,7 +76,7 @@ if (stage === 'en') {
   formulaCheck.querySelector('textarea').disabled = false;
 }
 const fields = Array.from(form.querySelectorAll('[name]:enabled'));
-const savedNote = readNote(stage);
+const savedNote = facultyPreview ? null : readNote(stage);
 const encounterLink = element('other-encounter');
 element('save-note').textContent = `Export ${stage.toUpperCase()} note as PDF`;
 if (savedNote) {
@@ -82,7 +90,7 @@ function showEncounterLink() {
   encounterLink.textContent = 'Open updated chart';
   encounterLink.hidden = false;
 }
-if (enExported && stage === 'en') showEncounterLink();
+if (!facultyPreview && enExported && stage === 'en') showEncounterLink();
 
 form.addEventListener('submit', async event => {
   event.preventDefault();
@@ -118,6 +126,11 @@ form.addEventListener('submit', async event => {
     return;
   } finally {
     exportButton.disabled = false;
+  }
+
+  if (facultyPreview) {
+    noteStatus.textContent = 'Preview PDF generated.';
+    return;
   }
 
   try {
@@ -238,6 +251,6 @@ openChart.addEventListener('click', () => {
 });
 
 if (stage === 'pn') {
-  element('encounter-workflow').hidden = false;
+  element('encounter-workflow').hidden = facultyPreview;
   openChart.click();
 }
