@@ -1,0 +1,63 @@
+:root {
+  --twu-maroon: #850928;
+  --gpnd-page-background: #faf6ee;
+}
+
+.gpnd-header {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem 1.5rem;
+  padding: .75rem max(1rem, calc((100% - 76rem) / 2));
+  background: white;
+  color: var(--twu-maroon);
+  border-bottom: 4px solid var(--twu-maroon);
+  font: 700 .9rem/1.35 system-ui, sans-serif;
+}
+.gpnd-nav { display: flex; flex-wrap: wrap; gap: .45rem; }
+.gpnd-nav > a, .gpnd-nav > button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: .4rem .85rem;
+  border: 1px solid var(--twu-maroon);
+  border-radius: 999px;
+  background: white;
+  color: var(--twu-maroon);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.gpnd-nav > [aria-current="page"], .gpnd-nav > :is(a, button):hover {
+  background: var(--twu-maroon);
+  color: white;
+}
+.gpnd-nav > :focus-visible, .encounter-room button:focus-visible {
+  outline: 3px solid #225b61;
+  outline-offset: 3px;
+}
+.gpnd-skip {
+  position: fixed;
+  z-index: 10;
+  inset: .5rem auto auto .5rem;
+  padding: .5rem;
+  color: var(--twu-maroon);
+  background: white;
+}
+.gpnd-skip:not(:focus) { clip-path: inset(50%); }
+.encounter-room { position: relative; width: min(100%, 65rem); margin: 0 auto; }
+.encounter-room img { display: block; width: 100%; height: auto; border-radius: .75rem; }
+.encounter-room button {
+  position: absolute;
+  top: 20%;
+  left: 2%;
+  min-height: 44px;
+  padding: .45rem .7rem;
+  border: 2px solid white;
+  border-radius: .5rem;
+  background: var(--twu-maroon);
+  color: white;
+  font-weight: 700;
+}

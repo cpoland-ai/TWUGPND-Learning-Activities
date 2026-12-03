@@ -1,0 +1,320 @@
+/* Match the Acute Care chart shell while retaining the case renderer. */
+#emr-workspace {
+  --chart-maroon: var(--twu-maroon);
+  --chart-ink: #18212b;
+  --chart-line: #d7dde3;
+  --chart-canvas: #eef1f4;
+  color: var(--chart-ink);
+  background: white;
+  border: 1px solid var(--chart-line);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+#emr-workspace .emr-banner {
+  background: #263542;
+  color: white;
+  padding: 14px 22px 12px;
+  border-radius: 0;
+}
+#emr-workspace .emr-banner h3 {
+  color: white;
+  font-size: 24px;
+  margin: 4px 0 10px;
+}
+#emr-workspace .emr-banner .emr-kicker,
+#emr-workspace .patient-facts dt { color: #d7e0e6; }
+#emr-workspace .patient-facts dd { color: white; }
+#emr-workspace .emr-banner .patient-facts > div { background: transparent; border-color: #657480; }
+
+#emr-workspace .emr-role {
+  padding: 8px 22px;
+  background: var(--chart-maroon);
+  color: white;
+  border-radius: 0;
+}
+#emr-workspace .emr-role > * { color: inherit; }
+
+#emr-workspace .emr-layout {
+  display: block;
+  padding: 0;
+}
+#emr-workspace .emr-sidebar { display: none; }
+#emr-workspace .emr-main {
+  display: grid;
+  grid-template-columns: 214px minmax(0, 1fr);
+  align-items: start;
+  gap: 0;
+}
+#emr-workspace .chart-tabs {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  align-self: stretch;
+  padding: 12px 0;
+  gap: 0;
+  background: #f3f5f7;
+  border-right: 1px solid var(--chart-line);
+  border-radius: 0;
+}
+#emr-workspace .chart-tabs button {
+  margin: 0;
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 14px;
+  border: 0;
+  border-left: 4px solid transparent;
+  border-radius: 0;
+  text-align: left;
+  background: transparent;
+  color: #33404b;
+}
+#emr-workspace .chart-tabs button:hover { background: #e9edf0; }
+#emr-workspace .chart-tabs button[aria-selected="true"] {
+  background: white;
+  color: var(--chart-maroon);
+  border-left-color: var(--chart-maroon);
+}
+#emr-workspace .chart-panel {
+  min-width: 0;
+  min-height: 420px;
+  padding: 16px 20px;
+  border: 0;
+  border-radius: 0;
+}
+#emr-workspace .emr-card {
+  border: 1px solid var(--chart-line);
+  border-radius: 4px;
+  box-shadow: none;
+}
+#emr-workspace .emr-card h4 {
+  background: #f0f3f5;
+  border-bottom: 1px solid var(--chart-line);
+}
+#emr-workspace thead th {
+  background: #e9edf0;
+  color: #35434f;
+}
+#emr-workspace tbody tr:nth-child(even) { background: #fafbfc; }
+#emr-workspace .emr-notes {
+  background: white;
+  border: 1px solid var(--chart-line);
+  border-radius: 4px;
+}
+#emr-workspace .emr-note-list { background: #f7f8fa; }
+#emr-workspace .emr-note-list button[aria-pressed="true"] {
+  border-left: 4px solid var(--chart-maroon);
+  background: #fff7f8;
+  color: var(--chart-ink);
+}
+
+@media (max-width: 720px) {
+  #emr-workspace .emr-main { display: block; }
+  #emr-workspace .chart-tabs {
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--chart-line);
+  }
+  #emr-workspace .chart-tabs button {
+    width: auto;
+    flex: 0 0 auto;
+    border-left: 0;
+    border-bottom: 3px solid transparent;
+  }
+  #emr-workspace .chart-tabs button[aria-selected="true"] {
+    border-bottom-color: var(--chart-maroon);
+  }
+  #emr-workspace .chart-panel { padding: 12px; }
+}
+
+/* Acute Care layout: patient context rail, horizontal chart tabs, data panel. */
+#emr-workspace .emr-layout { display: grid; grid-template-columns: 13rem minmax(0, 1fr); }
+#emr-workspace .emr-sidebar {
+  display: block;
+  background: #f3f6f8;
+  border-right: 1px solid var(--chart-line);
+  border-radius: 0;
+}
+#emr-workspace .emr-main { display: block; min-width: 0; }
+#emr-workspace .chart-tabs {
+  flex-direction: row;
+  overflow-x: auto;
+  padding: 0;
+  border: 0;
+  background: #1d4d71;
+}
+#emr-workspace .chart-tabs button {
+  width: auto;
+  flex: 0 0 auto;
+  border: 0;
+  color: white;
+}
+#emr-workspace .chart-tabs button:hover { background: #163b57; }
+#emr-workspace .chart-tabs button[aria-selected="true"] {
+  border: 0;
+  color: #1d4d71;
+}
+#emr-workspace .chart-tabs button:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+#chart-view > .gpnd-nav { margin-bottom: .6rem; }
+.nutrition-note {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid #d7dde3;
+  border-radius: 4px;
+  background: white;
+}
+.nutrition-note label { display: block; margin: .75rem 0; font-weight: 600; }
+.nutrition-note textarea { display: block; width: 100%; font: inherit; resize: vertical; }
+@media (max-width: 720px) {
+  #emr-workspace .emr-layout { grid-template-columns: minmax(0, 1fr); }
+  #emr-workspace .emr-sidebar { display: none; }
+}
+.nutrition-note :is(input, select, textarea) { display: block; width: 100%; padding: .5rem; font: inherit; }
+.nutrition-note fieldset { margin: 1rem 0; border: 1px solid #d7dde3; border-radius: .35rem; }
+.note-context { padding: .75rem; background: #f3f6f8; }
+
+/* Bedside inspection */
+.encounter-room #pump-reading {
+  inset: 48% 3% auto auto;
+  width: max-content;
+  max-width: 45%;
+}
+#pump-dialog {
+  width: min(42rem, calc(100% - 2rem));
+  max-height: 90vh;
+  padding: 1.25rem;
+  border: 1px solid #d7dde3;
+  border-radius: .75rem;
+}
+#pump-dialog::backdrop { background: #18212b99; }
+#pump-dialog form { float: right; }
+#pump-dialog button { cursor: pointer; }
+.pump-inspection {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  margin: 1rem 0;
+  padding: 1.25rem .75rem;
+  background: #e9edf0;
+  border-radius: .6rem;
+}
+.formula-assembly { display: grid; justify-items: center; }
+.formula-bag {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1.4rem 1fr;
+  align-items: center;
+  width: 10rem;
+  min-height: 14rem;
+  padding: .5rem .95rem;
+  border: 3px double #9c8a73;
+  border-radius: 1rem 1rem 2.4rem 2.4rem;
+  background: linear-gradient(100deg, #fff7eabe, transparent 22%, transparent 80%, #f7ecd7a0),
+              linear-gradient(#f9f7ef 22%, #dabc94 23%, #e9d0ab 78%, #ccaa81);
+  box-shadow: inset 0 0 .65rem #886b483d, .2rem .4rem .6rem #27354325;
+}
+.bag-eyelet { justify-self: center; width: 1.1rem; height: .55rem; border: 2px solid #a99780; border-radius: 50%; background: #e9edf0; }
+.formula-label { display: grid; gap: .3rem; z-index: 1; padding: .55rem; background: #fffdf8; border: 1px solid #a69f95; transform: rotate(-2deg); }
+.formula-label span { font-size: .72rem; }
+.formula-label strong { line-height: 1.15; }
+.bag-scale { position: absolute; inset: 25% .25rem 18% auto; width: .45rem; opacity: .5; background: repeating-linear-gradient(to bottom, #715d49 0 1px, transparent 1px 13px); }
+.bag-connector { width: .8rem; height: 1.55rem; background: linear-gradient(90deg,#513365,#9276aa,#513365); border-radius: 0 0 .3rem .3rem; }
+.pump-device { display: grid; gap: .65rem; flex: 1 1 16rem; max-width: 21rem; padding: .85rem; border: 3px solid #49335c; border-radius: 1.25rem; background: linear-gradient(145deg,#8b70a4,#5f4579 65%,#49365e); box-shadow: inset 0 0 0 2px #af99c470, .3rem .5rem .75rem #27354340; color: white; }
+.pump-model { display: flex; justify-content: space-between; align-items: center; gap: .5rem; font-size: .85rem; font-weight: 700; }
+.pump-indicator { width: .55rem; height: .55rem; border-radius: 50%; background: #b9f095; border: 1px solid #263622; }
+.pump-face { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .45rem; padding: .45rem; background: #473456; border-radius: .65rem; }
+.pump-keys { display: grid; align-content: start; gap: .3rem; }
+.pump-keys button { min-height: 44px; border: 1px solid #a99bb9; border-radius: .45rem; padding: .25rem .45rem; color: #231a32; background: linear-gradient(#f8f5fb,#ded5ea); box-shadow: 0 2px #271b35; font: 700 .73rem system-ui, sans-serif; text-align: left; }
+.pump-screen { display: grid; gap: .3rem; align-content: start; min-height: 8rem; padding: .65rem; background: #dce7cb; color: #22331e; border: 3px solid #17201a; border-radius: .35rem; box-shadow: inset 0 0 .45rem #52644d75; font-family: monospace; }
+.pump-screen strong { font-size: 1.35rem; }
+.pump-cassette { justify-self: center; width: 55%; height: 1.15rem; border: 2px solid #332342; border-radius: .3rem; background: #4c3c59; box-shadow: inset 0 2px 3px #251d2f; }
+@media (max-width: 520px) {
+  .encounter-room #pump-reading { top: auto; bottom: .45rem; right: .45rem; }
+}
+.notes-toolbar { margin-bottom: .75rem; }
+#emr-workspace .note-context { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .5rem; background: transparent; padding: 0; }
+.note-context > div { background: #f1f4f6; padding: .65rem; border-radius: .3rem; }
+.note-context dt { font-size: .78rem; text-transform: uppercase; }
+.note-context dd { margin: 0; font-weight: 700; }
+.provider-meta { border-bottom: 1px solid #d7dde3; padding-bottom: .85rem; color: #475661; }
+.provider-section h5 { margin-bottom: .3rem; font-size: .9rem; text-transform: uppercase; }
+.provider-section p { margin-top: 0; }
+.pump-device { flex: 1 1 16rem; max-width: 21rem; color: #fff; }
+.pump-model { font-size: .85rem; font-weight: 700; letter-spacing: .03em; }
+.pump-face { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .45rem; }
+.pump-keys { display: grid; align-content: start; gap: .3rem; }
+.pump-keys button { min-height: 40px; border: 1px solid #ada2c1; border-radius: .4rem; padding: .25rem .45rem; color: #231a32; background: #f4effa; font: 700 .73rem system-ui, sans-serif; text-align: left; }
+.pump-screen { align-content: start; background: #dce7cb; color: #22331e; min-height: 8rem; }
+
+/* Photographic equipment close-ups; labels and controls remain selectable text. */
+.formula-assembly { position: relative; width: min(100%, 11.5rem); }
+.formula-assembly img { display: block; width: 100%; border-radius: .45rem; }
+.formula-label {
+  position: absolute;
+  inset: 44% 14% auto;
+  transform: none;
+  padding: .35rem;
+  gap: .2rem;
+  color: #222;
+}
+.formula-label time { font-family: monospace; font-weight: 800; }
+.pump-device {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  display: grid;
+  align-content: center;
+  padding: 0 12%;
+  background: #3a3541 url('pump-closeup.webp') center / cover no-repeat;
+  border: 0;
+  border-radius: .45rem;
+  box-shadow: none;
+}
+.pump-model { display: none; }
+.pump-face { padding: .3rem; background: #292831; }
+.pump-screen { min-height: 7rem; background: #dce3ce; }
+@media(max-width: 600px) {
+  .pump-device { padding-inline: 8%; }
+}
+.formula-assembly { width: min(100%, 13rem); }
+.formula-label { inset: 34% 34% auto 35%; padding: .15rem; border: 0; background: transparent; gap: .1rem; overflow-wrap: anywhere; }
+.formula-label strong, .formula-label span, .formula-label time { font-size: .64rem; line-height: 1.15; }
+.pump-device { padding: 0; }
+.pump-device .pump-face { position: absolute; inset: 21% 17% auto; }
+.pump-device .pump-screen { min-height: 0; font-size: .72rem; padding: .3rem; }
+.pump-device .pump-screen strong { font-size: 1.05rem; }
+.pump-device .pump-keys button { min-height: 28px; font-size: .67rem; }
+#formula-check[hidden] { display: none; }
+
+#emr-workspace .emr-nursing-history thead th {
+  min-width: 12rem;
+  white-space: nowrap;
+}
+#emr-workspace .emr-nursing-history tr > th:first-child {
+  position: sticky;
+  left: 0;
+  min-width: 13rem;
+  background: #f1f5f8;
+}
+#emr-workspace .emr-nursing-history .nursing-group > * {
+  background: #dce7ef;
+  font-weight: 700;
+}
+#emr-workspace .nursing-group button {
+  padding: 0;
+  min-height: 32px;
+  background: transparent;
+  border: 0;
+  color: #1d4d71;
+  text-align: left;
+}
+#emr-workspace .nursing-group button::before {
+  content: '▸';
+  margin-right: .5rem;
+}
+#emr-workspace .nursing-group button[aria-expanded="true"]::before {
+  content: '▾';
+}

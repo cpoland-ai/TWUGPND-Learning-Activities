@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>NFS 5103 · EN/PN Simulation</title>
+<link rel="stylesheet" href="shared/module10.css">
+<link rel="stylesheet" href="shared/encounter-layout.css">
+<link rel="stylesheet" href="acute-care-chart.css">
+<link rel="stylesheet" href="../../../site-nav.css">
+</head>
+<body class="clinical-encounter">
+<a class="gpnd-skip" href="#main">Skip to activity</a>
+<div class="gpnd-header">
+  <span>TWU Houston · Graduate Program in Nutrition and Dietetics</span>
+  <nav class="gpnd-nav" aria-label="Learning activities navigation">
+    <a href="../index.html">Back to NFS 5103</a>
+    <a href="../../../index.html">All courses</a>
+  </nav>
+</div>
+<main id="main">
+<header>
+<p class="eyebrow">NFS 5103 · Competency Synthesis</p>
+<h1>EN/PN Simulation</h1>
+</header>
+<section id="encounter" aria-labelledby="encounter-heading">
+<div id="faculty-preview" hidden>
+  <p><strong>Faculty review · Deploy preview</strong></p>
+  <nav class="gpnd-nav" aria-label="Faculty review phases">
+    <a data-phase="en" href="?view=faculty&amp;encounter=en">Preview EN</a>
+    <a data-phase="pn" href="?view=faculty&amp;encounter=pn">Preview PN</a>
+    <a href="?encounter=en">Return to student view</a>
+  </nav>
+</div>
+<h2 id="encounter-heading"></h2>
+<div id="encounter-workflow" hidden>
+  <p>Review Elena’s updated chart, then open the PN PlayLab interview. Return to Notes to document and export your PN recommendation.</p>
+  <div class="gpnd-nav">
+    <a href="https://www.playlab.ai/project/cmx3s9dn71gdlkn013bcnhfhx" target="_blank" rel="noopener noreferrer">Open PN interview in PlayLab (new tab)</a>
+    <a href="?encounter=en">Review EN encounter</a>
+  </div>
+</div>
+<div class="encounter-room" id="patient-room">
+  <img id="room-photo" src="room.webp" width="836" height="471" alt="Elena Reyes in a hospital bed beside a computer and enteral feeding pump">
+  <button id="open-chart" type="button" aria-controls="emr-workspace">Open patient chart</button>
+  <button id="pump-reading" type="button" hidden>Inspect feeding pump</button>
+</div>
+<dialog id="pump-dialog" aria-labelledby="pump-title">
+  <form method="dialog"><button type="submit" aria-label="Close pump inspection">Close</button></form>
+  <h3 id="pump-title">Bedside feeding pump</h3>
+  <div class="pump-inspection">
+    <div class="formula-assembly">
+      <img src="formula-closeup.webp" alt="Clear hanging pouch filled with enteral formula">
+      <div class="formula-label"><span>Ready-to-hang enteral formula</span><strong id="pump-formula"></strong>
+        <span>EXP <time datetime="2030-11-30">11/30/2030</time></span>
+      </div>
+    </div>
+    <div class="pump-device">
+      <div class="pump-model"><span>Enteral feed pump</span><span class="pump-indicator" aria-hidden="true"></span></div>
+      <div class="pump-face">
+        <div class="pump-keys" id="pump-keys" aria-label="Pump soft keys"></div>
+        <div class="pump-screen" id="pump-screen" aria-live="polite">
+          <span id="pump-mode"></span>
+          <strong id="pump-value"></strong>
+          <span id="pump-detail"></span>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+  <details id="pump-history" hidden>
+    <summary>Review simulated bedside event log</summary>
+    <ol></ol>
+  </details>
+</dialog>
+<div id="chart-view" hidden>
+  <div class="gpnd-nav"><button id="back-room" type="button" aria-controls="patient-room">Back to patient room</button></div>
+  <div id="emr-workspace"></div>
+  <section class="nutrition-note" id="note-composer" aria-labelledby="note-heading" hidden>
+    <h3 id="note-heading">RD Nutrition Assessment / Progress Note</h3>
+    <dl id="note-context" class="note-context"></dl>
+    <form id="nutrition-note">
+      <fieldset><legend>Nutrition assessment</legend>
+        <label>PO intake <select name="intake"><option value="">Choose…</option><option>NPO</option><option>Inadequate</option><option>Adequate</option><option>Unable to determine</option></select></label>
+        <label>Appetite <select name="appetite"><option value="">Choose…</option><option>Good</option><option>Fair</option><option>Poor</option><option>Unable to determine</option></select></label>
+        <label>Weight history / interpretation <textarea name="weight" rows="2"></textarea></label>
+        <label id="formula-check" hidden>Formula expiration check
+          <textarea name="formulaExpiry" rows="2" required disabled placeholder="Record the expiration date from the bag and whether it is expired on the encounter date."></textarea>
+        </label>
+        <label>Additional assessment findings and estimated needs <textarea name="assessment" required rows="3"></textarea></label>
+        <details><summary>Nutrition-Focused Physical Exam</summary>
+        <p>Document findings supported by the encounter.</p>
+<label>Orbital region<select name="nfpe0"><option value="">Not documented</option><option>WNL / no loss</option><option>Mild</option><option>Moderate</option><option>Severe</option><option>Unable to assess</option></select></label>
+<label>Upper arm / triceps<select name="nfpe1"><option value="">Not documented</option><option>WNL / no loss</option><option>Mild</option><option>Moderate</option><option>Severe</option><option>Unable to assess</option></select></label>
+<label>Thoracic / ribs<select name="nfpe2"><option value="">Not documented</option><option>WNL / no loss</option><option>Mild</option><option>Moderate</option><option>Severe</option><option>Unable to assess</option></select></label>
+<label>Temple / temporalis<select name="nfpe3"><option value="">Not documented</option><option>WNL / no loss</option><option>Mild</option><option>Moderate</option><option>Severe</option><option>Unable to assess</option></select></label>
+<label>Clavicle region<select name="nfpe4"><option value="">Not documented</option><option>WNL / no loss</option><option>Mild</option><option>Moderate</option><option>Severe</option><option>Unable to assess</option></select></label>
+<label>Shoulder / deltoid<select name="nfpe5"><option value="">Not documented</option><option>WNL / no loss</option><option>Mild</option><option>Moderate</option><option>Severe</option><option>Unable to assess</option></select></label>
+<label>Interosseous<select name="nfpe6"><option value="">Not documented</option><option>WNL / no loss</option><option>Mild</option><option>Moderate</option><option>Severe</option><option>Unable to assess</option></select></label>
+<label>Scapular region<select name="nfpe7"><option value="">Not documented</option><option>WNL / no loss</option><option>Mild</option><option>Moderate</option><option>Severe</option><option>Unable to assess</option></select></label>
+<label>Anterior thigh / quadriceps<select name="nfpe8"><option value="">Not documented</option><option>WNL / no loss</option><option>Mild</option><option>Moderate</option><option>Severe</option><option>Unable to assess</option></select></label>
+<label>Posterior calf / gastrocnemius<select name="nfpe9"><option value="">Not documented</option><option>WNL / no loss</option><option>Mild</option><option>Moderate</option><option>Severe</option><option>Unable to assess</option></select></label>
+        <label>Fluid accumulation and location <input name="fluids"></label>
+        <label>Hand-grip strength <input name="grip"></label>
+        <label>Additional NFPE findings <input name="additional"></label>
+        </details>
+      </fieldset>
+      <fieldset><legend>Nutrition diagnosis</legend>
+        <label>Nutrition diagnosis <input name="diagnosis" required></label>
+        <label>Etiology / related factors <input name="etiology" required></label>
+        <label>Signs / symptoms <input name="signs" required></label>
+      </fieldset>
+      <fieldset><legend>Intervention</legend>
+        <label>Intervention category <select name="category"><option value="">Choose…</option><option>Enteral nutrition</option><option>Parenteral nutrition</option><option>Coordination of care</option><option>Other</option></select></label>
+        <label>Intervention / nutrition prescription details and rationale <textarea name="intervention" required rows="3"></textarea></label>
+        <label>Coordination / communication <textarea name="coordination" rows="2"></textarea></label>
+      </fieldset>
+      <fieldset><legend>Monitoring / evaluation</legend>
+        <label>Monitoring / evaluation targets <input name="targets"></label>
+        <label>Monitoring / evaluation details and follow-up <textarea name="monitoring" required rows="3"></textarea></label>
+      </fieldset>
+      <div class="gpnd-nav"><button type="submit" id="save-note"></button><a id="other-encounter" hidden></a></div>
+      <p id="note-status" role="status"></p>
+    </form>
+  </section>
+</div>
+</section>
+<footer>Simulation only · All case details are fictional</footer>
+</main>
+<script defer src="shared/vendor/pdf-lib.min.js"></script>
+<script type="module" src="case.mjs"></script>
+</body>
+</html>
